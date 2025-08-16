@@ -550,29 +550,29 @@ export default function Index() {
 
             {/* Enhanced Hero Image with 3D Effect */}
             <div className="slide-up relative">
-              <div className="relative lg:scale-110 lg:translate-x-8">
+              <div className="relative lg:scale-100 lg:translate-x-4">
                 {/* 3D Background frame */}
-                <div className="absolute -inset-4 bg-gradient-to-br from-logo-green/30 via-green-400/20 to-emerald-400/30 rounded-3xl transform rotate-3 blur-sm"></div>
-                <div className="absolute -inset-2 bg-gradient-to-br from-orange-300/20 to-red-300/20 rounded-3xl transform -rotate-2 blur-sm"></div>
+                <div className="absolute -inset-3 bg-gradient-to-br from-logo-green/30 via-green-400/20 to-emerald-400/30 rounded-2xl transform rotate-3 blur-sm"></div>
+                <div className="absolute -inset-1 bg-gradient-to-br from-orange-300/20 to-red-300/20 rounded-2xl transform -rotate-2 blur-sm"></div>
 
                 {/* Main image container with overlap effect */}
-                <div className="relative bg-white/90 backdrop-blur-sm p-4 rounded-3xl shadow-2xl border border-white/50">
+                <div className="relative bg-white/90 backdrop-blur-sm p-3 rounded-2xl shadow-xl border border-white/50">
                   <img
                     src="https://cdn.builder.io/api/v1/image/assets%2Ffc09862a9f0941d4aeda13a8cb2480bc%2F9a927196010f464595d03440e3666d58?format=webp&width=700&quality=90"
                     alt="Gift A Snack Premium Snack Box Collection with Chips Crackers Cookies and Candy Variety Packs for Gifts and Care Packages"
-                    className="relative z-10 w-full h-auto rounded-2xl transform transition-transform duration-500 hover:scale-105"
+                    className="relative z-10 w-full h-auto rounded-xl transform transition-transform duration-500 hover:scale-105"
                     loading="eager"
                     fetchpriority="high"
-                    width="700"
-                    height="500"
+                    width="600"
+                    height="400"
                     style={{
                       filter: "drop-shadow(0 25px 50px rgba(0,0,0,0.15))",
                     }}
                   />
 
                   {/* Floating elements for 3D effect */}
-                  <div className="absolute -top-4 -right-4 w-12 h-12 bg-gradient-to-br from-yellow-400 to-orange-400 rounded-full blur-sm opacity-80 animate-pulse"></div>
-                  <div className="absolute -bottom-6 -left-6 w-16 h-16 bg-gradient-to-br from-purple-400 to-pink-400 rounded-full blur-md opacity-60 animate-pulse delay-1000"></div>
+                  <div className="absolute -top-2 -right-2 w-8 h-8 bg-gradient-to-br from-yellow-400 to-orange-400 rounded-full blur-sm opacity-80 animate-pulse"></div>
+                  <div className="absolute -bottom-3 -left-3 w-10 h-10 bg-gradient-to-br from-purple-400 to-pink-400 rounded-full blur-md opacity-60 animate-pulse delay-1000"></div>
                 </div>
               </div>
             </div>
@@ -890,7 +890,7 @@ export default function Index() {
                     <div className="flex items-center gap-1">
                       <span className="text-sm lg:text-base">���</span>
                       <span className="text-sm lg:text-base">🍫</span>
-                      <span className="text-sm lg:text-base">���</span>
+                      <span className="text-sm lg:text-base">🥨</span>
                       <span className="text-xs text-gray-500 ml-2 font-medium">
                         {product.size}
                       </span>
