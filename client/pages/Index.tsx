@@ -291,9 +291,11 @@ export default function Index() {
         // Try to render embeds with retry logic
         const attemptRender = () => {
           if ((window as any).tiktokEmbed?.lib?.render) {
-            console.log("TikTok embeds initialized successfully");
-            (window as any).tiktokEmbed.lib.render();
-            return true;
+            const embedElements = document.querySelectorAll('.tiktok-embed blockquote');
+            if (embedElements && embedElements.length > 0) {
+              (window as any).tiktokEmbed.lib.render();
+              return true;
+            }
           }
           return false;
         };
@@ -302,17 +304,9 @@ export default function Index() {
         const retry = () => {
           if (retryCount < maxRetries) {
             retryCount++;
-            console.log(
-              `Retrying TikTok embed initialization (${retryCount}/${maxRetries})`,
-            );
-
             if (!attemptRender()) {
               setTimeout(retry, 1000);
             }
-          } else {
-            console.error(
-              "Failed to initialize TikTok embeds after maximum retries",
-            );
           }
         };
 
@@ -320,7 +314,6 @@ export default function Index() {
           retry();
         }
       } catch (error) {
-        console.error("Error loading TikTok script:", error);
         // Retry the entire process
         if (retryCount < maxRetries) {
           setTimeout(initializeTikTokEmbeds, 2000);
@@ -355,10 +348,10 @@ export default function Index() {
             // Wait a bit, then try to reinitialize
             setTimeout(() => {
               if ((window as any).tiktokEmbed?.lib?.render) {
-                console.log(
-                  "Reinitializing TikTok embeds on section visibility",
-                );
-                (window as any).tiktokEmbed.lib.render();
+                const embedElements = document.querySelectorAll('.tiktok-embed blockquote');
+                if (embedElements && embedElements.length > 0) {
+                  (window as any).tiktokEmbed.lib.render();
+                }
               }
             }, 500);
           }
