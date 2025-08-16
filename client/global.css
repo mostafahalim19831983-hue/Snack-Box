@@ -245,7 +245,6 @@
     transform: translateY(-4px);
   }
 
-
   .button-enhanced {
     transition: all 0.3s ease;
     box-shadow: 0 4px 6px -1px rgba(46, 204, 113, 0.3);
@@ -256,7 +255,6 @@
     transform: translateY(-2px);
     box-shadow: 0 12px 20px -3px rgba(46, 204, 113, 0.4);
   }
-
 }
 
 @layer utilities {
@@ -284,7 +282,9 @@
 
   /* Floating button animation */
   .floating-button {
-    animation: float 3s ease-in-out infinite, pulse-glow 4s ease-in-out infinite;
+    animation:
+      float 3s ease-in-out infinite,
+      pulse-glow 4s ease-in-out infinite;
   }
 
   .floating-button:hover {
@@ -370,7 +370,6 @@
     transform: translateY(-8px) rotate(-1deg);
   }
 }
-
 
 @keyframes pulse-glow {
   0%,
