@@ -10,8 +10,11 @@ export default function TikTokEmbed({ embedCode }: TikTokEmbedProps) {
   useEffect(() => {
     const timer = setTimeout(() => {
       // TikTok script is loaded globally, try to render embeds
-      if ((window as any).tiktokEmbed?.lib?.render) {
-        (window as any).tiktokEmbed.lib.render();
+      if ((window as any).tiktokEmbed?.lib?.render && containerRef.current) {
+        const embedElements = containerRef.current.querySelectorAll('blockquote');
+        if (embedElements && embedElements.length > 0) {
+          (window as any).tiktokEmbed.lib.render();
+        }
       }
     }, 1000);
 
