@@ -245,33 +245,6 @@
     transform: translateY(-4px);
   }
 
-  .card-shadow {
-    box-shadow:
-      0 4px 6px -1px rgba(0, 0, 0, 0.1),
-      0 2px 4px -1px rgba(0, 0, 0, 0.06);
-    transition:
-      box-shadow 0.3s ease,
-      transform 0.3s ease;
-  }
-
-  .card-shadow:hover {
-    box-shadow:
-      0 20px 25px -5px rgba(0, 0, 0, 0.1),
-      0 10px 10px -5px rgba(0, 0, 0, 0.04);
-    transform: translateY(-2px);
-  }
-
-  .image-hover {
-    transition:
-      transform 0.3s ease,
-      box-shadow 0.3s ease;
-    will-change: transform;
-  }
-
-  .image-hover:hover {
-    transform: scale(1.02);
-    box-shadow: 0 25px 50px -12px rgba(46, 204, 113, 0.2);
-  }
 
   .button-enhanced {
     transition: all 0.3s ease;
@@ -284,21 +257,6 @@
     box-shadow: 0 12px 20px -3px rgba(46, 204, 113, 0.4);
   }
 
-  .hero-gradient {
-    background: linear-gradient(135deg, #e6f0fa 0%, #ffe5ec 50%, #e6f7ed 100%);
-  }
-
-  .feature-icon {
-    width: 48px;
-    height: 48px;
-    background: linear-gradient(135deg, #2ecc71, #27ae60);
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    margin: 0 auto 0.75rem;
-  }
 }
 
 @layer utilities {
@@ -322,23 +280,6 @@
   /* Improved focus states for accessibility */
   .focus-visible-ring {
     @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-logo-green focus-visible:ring-offset-2;
-  }
-
-  /* Custom floating button animations */
-  .animate-float {
-    animation: float 3s ease-in-out infinite;
-  }
-
-  .animate-bounce-in {
-    animation: bounce-in 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-  }
-
-  .animate-pulse-glow {
-    animation: pulse-glow 2s ease-in-out infinite;
-  }
-
-  .animate-breathe {
-    animation: breathe 3s ease-in-out infinite;
   }
 }
 
