@@ -228,13 +228,21 @@ export default function Index() {
   };
 
   useEffect(() => {
+    let ticking = false;
+
     const handleScroll = () => {
-      const scrolled = window.scrollY;
-      const threshold = window.innerHeight * 0.3; // Show earlier - after 30% scroll
-      setShowFloatingButton(scrolled > threshold);
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          const scrolled = window.scrollY;
+          const threshold = window.innerHeight * 0.3; // Show earlier - after 30% scroll
+          setShowFloatingButton(scrolled > threshold);
+          ticking = false;
+        });
+        ticking = true;
+      }
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
