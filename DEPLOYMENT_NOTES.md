@@ -12,6 +12,7 @@ Permissions-Policy: accelerometer=(), devicemotion=(), gyroscope=()
 
 **For Netlify deployment:**
 Add to `netlify.toml`:
+
 ```toml
 [[headers]]
   for = "/*"
@@ -21,6 +22,7 @@ Add to `netlify.toml`:
 
 **For Vercel deployment:**
 Add to `vercel.json`:
+
 ```json
 {
   "headers": [
@@ -39,9 +41,13 @@ Add to `vercel.json`:
 
 **For Express/Node.js server:**
 Add to your express configuration:
+
 ```javascript
 app.use((req, res, next) => {
-  res.setHeader('Permissions-Policy', 'accelerometer=(), devicemotion=(), gyroscope=()');
+  res.setHeader(
+    "Permissions-Policy",
+    "accelerometer=(), devicemotion=(), gyroscope=()",
+  );
   next();
 });
 ```

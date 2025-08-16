@@ -291,7 +291,9 @@ export default function Index() {
         // Try to render embeds with retry logic
         const attemptRender = () => {
           if ((window as any).tiktokEmbed?.lib?.render) {
-            const embedElements = document.querySelectorAll('.tiktok-embed blockquote');
+            const embedElements = document.querySelectorAll(
+              ".tiktok-embed blockquote",
+            );
             if (embedElements && embedElements.length > 0) {
               (window as any).tiktokEmbed.lib.render();
               return true;
@@ -348,7 +350,9 @@ export default function Index() {
             // Wait a bit, then try to reinitialize
             setTimeout(() => {
               if ((window as any).tiktokEmbed?.lib?.render) {
-                const embedElements = document.querySelectorAll('.tiktok-embed blockquote');
+                const embedElements = document.querySelectorAll(
+                  ".tiktok-embed blockquote",
+                );
                 if (embedElements && embedElements.length > 0) {
                   (window as any).tiktokEmbed.lib.render();
                 }
