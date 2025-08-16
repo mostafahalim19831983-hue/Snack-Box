@@ -458,7 +458,7 @@ export default function Index() {
         </div>
 
         <div className="max-w-6xl mx-auto relative z-10 w-full">
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+          <div className="grid lg:grid-cols-2 gap-6 lg:gap-8 items-center">
             {/* Content */}
             <div className="text-center lg:text-left fade-in">
               {/* Logo with enhanced frame */}
