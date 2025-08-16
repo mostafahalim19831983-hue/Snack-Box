@@ -281,6 +281,15 @@
   .focus-visible-ring {
     @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-logo-green focus-visible:ring-offset-2;
   }
+
+  /* Floating button animation */
+  .floating-button {
+    animation: float 3s ease-in-out infinite, pulse-glow 4s ease-in-out infinite;
+  }
+
+  .floating-button:hover {
+    animation: none;
+  }
 }
 
 @keyframes fadeIn {
