@@ -448,10 +448,10 @@ export default function Index() {
           <div className="absolute inset-0 bg-gradient-to-br from-blue-100 via-white to-blue-50"></div>
           {/* Geometric patterns */}
           <div className="absolute inset-0 opacity-30">
-            <div className="absolute top-20 left-10 w-32 h-32 bg-gradient-to-br from-logo-green/20 to-green-400/20 rounded-full blur-xl"></div>
-            <div className="absolute top-40 right-20 w-24 h-24 bg-gradient-to-br from-orange-300/20 to-red-300/20 rounded-full blur-lg"></div>
-            <div className="absolute bottom-20 left-20 w-40 h-40 bg-gradient-to-br from-purple-300/20 to-pink-300/20 rounded-full blur-2xl"></div>
-            <div className="absolute bottom-40 right-10 w-28 h-28 bg-gradient-to-br from-yellow-300/20 to-orange-300/20 rounded-full blur-lg"></div>
+            <div className="absolute top-10 left-8 w-24 h-24 bg-gradient-to-br from-logo-green/20 to-green-400/20 rounded-full blur-xl"></div>
+            <div className="absolute top-20 right-12 w-16 h-16 bg-gradient-to-br from-orange-300/20 to-red-300/20 rounded-full blur-lg"></div>
+            <div className="absolute bottom-10 left-12 w-28 h-28 bg-gradient-to-br from-purple-300/20 to-pink-300/20 rounded-full blur-2xl"></div>
+            <div className="absolute bottom-20 right-8 w-20 h-20 bg-gradient-to-br from-yellow-300/20 to-orange-300/20 rounded-full blur-lg"></div>
           </div>
           {/* Overlay gradient */}
           <div className="absolute inset-0 bg-gradient-to-r from-white/40 to-transparent"></div>
