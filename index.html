@@ -83,7 +83,7 @@
     <link rel="dns-prefetch" href="https://images.unsplash.com" />
 
     <!-- Preload critical CSS -->
-    <link rel="preload" href="/client/global.css" as="style" />
+    <link rel="preload" href="/client/global.css" as="style" onload="this.onload=null;this.rel='stylesheet'" />
 
     <!-- Resource hints for better performance -->
     <meta http-equiv="x-dns-prefetch-control" content="on" />
