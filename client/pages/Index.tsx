@@ -228,13 +228,21 @@ export default function Index() {
   };
 
   useEffect(() => {
+    let ticking = false;
+
     const handleScroll = () => {
-      const scrolled = window.scrollY;
-      const threshold = window.innerHeight * 0.3; // Show earlier - after 30% scroll
-      setShowFloatingButton(scrolled > threshold);
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          const scrolled = window.scrollY;
+          const threshold = window.innerHeight * 0.3; // Show earlier - after 30% scroll
+          setShowFloatingButton(scrolled > threshold);
+          ticking = false;
+        });
+        ticking = true;
+      }
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -291,9 +299,13 @@ export default function Index() {
         // Try to render embeds with retry logic
         const attemptRender = () => {
           if ((window as any).tiktokEmbed?.lib?.render) {
-            console.log("TikTok embeds initialized successfully");
-            (window as any).tiktokEmbed.lib.render();
-            return true;
+            const embedElements = document.querySelectorAll(
+              ".tiktok-embed blockquote",
+            );
+            if (embedElements && embedElements.length > 0) {
+              (window as any).tiktokEmbed.lib.render();
+              return true;
+            }
           }
           return false;
         };
@@ -302,17 +314,9 @@ export default function Index() {
         const retry = () => {
           if (retryCount < maxRetries) {
             retryCount++;
-            console.log(
-              `Retrying TikTok embed initialization (${retryCount}/${maxRetries})`,
-            );
-
             if (!attemptRender()) {
               setTimeout(retry, 1000);
             }
-          } else {
-            console.error(
-              "Failed to initialize TikTok embeds after maximum retries",
-            );
           }
         };
 
@@ -320,7 +324,6 @@ export default function Index() {
           retry();
         }
       } catch (error) {
-        console.error("Error loading TikTok script:", error);
         // Retry the entire process
         if (retryCount < maxRetries) {
           setTimeout(initializeTikTokEmbeds, 2000);
@@ -355,10 +358,12 @@ export default function Index() {
             // Wait a bit, then try to reinitialize
             setTimeout(() => {
               if ((window as any).tiktokEmbed?.lib?.render) {
-                console.log(
-                  "Reinitializing TikTok embeds on section visibility",
+                const embedElements = document.querySelectorAll(
+                  ".tiktok-embed blockquote",
                 );
-                (window as any).tiktokEmbed.lib.render();
+                if (embedElements && embedElements.length > 0) {
+                  (window as any).tiktokEmbed.lib.render();
+                }
               }
             }, 500);
           }
@@ -443,17 +448,17 @@ export default function Index() {
           <div className="absolute inset-0 bg-gradient-to-br from-blue-100 via-white to-blue-50"></div>
           {/* Geometric patterns */}
           <div className="absolute inset-0 opacity-30">
-            <div className="absolute top-20 left-10 w-32 h-32 bg-gradient-to-br from-logo-green/20 to-green-400/20 rounded-full blur-xl"></div>
-            <div className="absolute top-40 right-20 w-24 h-24 bg-gradient-to-br from-orange-300/20 to-red-300/20 rounded-full blur-lg"></div>
-            <div className="absolute bottom-20 left-20 w-40 h-40 bg-gradient-to-br from-purple-300/20 to-pink-300/20 rounded-full blur-2xl"></div>
-            <div className="absolute bottom-40 right-10 w-28 h-28 bg-gradient-to-br from-yellow-300/20 to-orange-300/20 rounded-full blur-lg"></div>
+            <div className="absolute top-10 left-8 w-24 h-24 bg-gradient-to-br from-logo-green/20 to-green-400/20 rounded-full blur-xl"></div>
+            <div className="absolute top-20 right-12 w-16 h-16 bg-gradient-to-br from-orange-300/20 to-red-300/20 rounded-full blur-lg"></div>
+            <div className="absolute bottom-10 left-12 w-28 h-28 bg-gradient-to-br from-purple-300/20 to-pink-300/20 rounded-full blur-2xl"></div>
+            <div className="absolute bottom-20 right-8 w-20 h-20 bg-gradient-to-br from-yellow-300/20 to-orange-300/20 rounded-full blur-lg"></div>
           </div>
           {/* Overlay gradient */}
           <div className="absolute inset-0 bg-gradient-to-r from-white/40 to-transparent"></div>
         </div>
 
         <div className="max-w-6xl mx-auto relative z-10 w-full">
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+          <div className="grid lg:grid-cols-2 gap-6 lg:gap-8 items-center">
             {/* Content */}
             <div className="text-center lg:text-left fade-in">
               {/* Logo with enhanced frame */}
@@ -464,7 +469,7 @@ export default function Index() {
                     alt="Gift A Snack Premium Snack Box Company Logo - Quality Snack Boxes for Gifts"
                     className="h-16 sm:h-20 lg:h-28 w-auto"
                     loading="eager"
-                    fetchPriority="high"
+                    fetchpriority="high"
                     width="200"
                     height="112"
                   />
@@ -525,19 +530,19 @@ export default function Index() {
 
               {/* Enhanced Trust Indicators */}
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-6 text-sm text-snack-dark-blue/70">
-                <div className="flex items-center gap-2 bg-white/60 backdrop-blur-sm px-3 py-2 rounded-full">
-                  <CheckCircle className="w-4 h-4 text-logo-green" />
+                <div className="flex items-center gap-1.5 bg-white/60 backdrop-blur-sm px-2.5 py-1.5 rounded-full">
+                  <CheckCircle className="w-3 h-3 text-logo-green" />
                   <span className="hidden sm:inline font-medium">
                     30+ Snack Varieties
                   </span>
                   <span className="sm:hidden font-medium">30+ Varieties</span>
                 </div>
-                <div className="flex items-center gap-2 bg-white/60 backdrop-blur-sm px-3 py-2 rounded-full">
-                  <CheckCircle className="w-4 h-4 text-logo-green" />
+                <div className="flex items-center gap-1.5 bg-white/60 backdrop-blur-sm px-2.5 py-1.5 rounded-full">
+                  <CheckCircle className="w-3 h-3 text-logo-green" />
                   <span className="font-medium">Fast Shipping</span>
                 </div>
-                <div className="flex items-center gap-2 bg-white/60 backdrop-blur-sm px-3 py-2 rounded-full">
-                  <CheckCircle className="w-4 h-4 text-logo-green" />
+                <div className="flex items-center gap-1.5 bg-white/60 backdrop-blur-sm px-2.5 py-1.5 rounded-full">
+                  <CheckCircle className="w-3 h-3 text-logo-green" />
                   <span className="font-medium">Gift Ready</span>
                 </div>
               </div>
@@ -545,29 +550,29 @@ export default function Index() {
 
             {/* Enhanced Hero Image with 3D Effect */}
             <div className="slide-up relative">
-              <div className="relative lg:scale-110 lg:translate-x-8">
+              <div className="relative lg:scale-100 lg:translate-x-4">
                 {/* 3D Background frame */}
-                <div className="absolute -inset-4 bg-gradient-to-br from-logo-green/30 via-green-400/20 to-emerald-400/30 rounded-3xl transform rotate-3 blur-sm"></div>
-                <div className="absolute -inset-2 bg-gradient-to-br from-orange-300/20 to-red-300/20 rounded-3xl transform -rotate-2 blur-sm"></div>
+                <div className="absolute -inset-3 bg-gradient-to-br from-logo-green/30 via-green-400/20 to-emerald-400/30 rounded-2xl transform rotate-3 blur-sm"></div>
+                <div className="absolute -inset-1 bg-gradient-to-br from-orange-300/20 to-red-300/20 rounded-2xl transform -rotate-2 blur-sm"></div>
 
                 {/* Main image container with overlap effect */}
-                <div className="relative bg-white/90 backdrop-blur-sm p-4 rounded-3xl shadow-2xl border border-white/50">
+                <div className="relative bg-white/90 backdrop-blur-sm p-3 rounded-2xl shadow-xl border border-white/50">
                   <img
                     src="https://cdn.builder.io/api/v1/image/assets%2Ffc09862a9f0941d4aeda13a8cb2480bc%2F9a927196010f464595d03440e3666d58?format=webp&width=700&quality=90"
                     alt="Gift A Snack Premium Snack Box Collection with Chips Crackers Cookies and Candy Variety Packs for Gifts and Care Packages"
-                    className="relative z-10 w-full h-auto rounded-2xl transform transition-transform duration-500 hover:scale-105"
+                    className="relative z-10 w-full h-auto rounded-xl transform transition-transform duration-500 hover:scale-105"
                     loading="eager"
-                    fetchPriority="high"
-                    width="700"
-                    height="500"
+                    fetchpriority="high"
+                    width="600"
+                    height="400"
                     style={{
                       filter: "drop-shadow(0 25px 50px rgba(0,0,0,0.15))",
                     }}
                   />
 
                   {/* Floating elements for 3D effect */}
-                  <div className="absolute -top-4 -right-4 w-12 h-12 bg-gradient-to-br from-yellow-400 to-orange-400 rounded-full blur-sm opacity-80 animate-pulse"></div>
-                  <div className="absolute -bottom-6 -left-6 w-16 h-16 bg-gradient-to-br from-purple-400 to-pink-400 rounded-full blur-md opacity-60 animate-pulse delay-1000"></div>
+                  <div className="absolute -top-2 -right-2 w-8 h-8 bg-gradient-to-br from-yellow-400 to-orange-400 rounded-full blur-sm opacity-80 animate-pulse"></div>
+                  <div className="absolute -bottom-3 -left-3 w-10 h-10 bg-gradient-to-br from-purple-400 to-pink-400 rounded-full blur-md opacity-60 animate-pulse delay-1000"></div>
                 </div>
               </div>
             </div>
@@ -1275,11 +1280,9 @@ export default function Index() {
           onClick={openFirstProductModal}
           aria-label="Open product quick view to buy now"
           title="Quick order - View our premium snack boxes"
-          className="group fixed bottom-6 right-6 sm:bottom-8 sm:right-8 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-bold px-6 sm:px-8 py-4 sm:py-5 rounded-2xl shadow-2xl z-50 transition-all duration-500 transform hover:scale-110 active:scale-95 flex items-center gap-3 min-h-[68px] sm:min-h-[76px] min-w-[68px] sm:min-w-[160px] animate-bounce-in hover:animate-none focus:ring-4 focus:ring-blue-300 focus:outline-none"
+          className="group fixed bottom-6 right-6 sm:bottom-8 sm:right-8 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-bold px-6 sm:px-8 py-4 sm:py-5 rounded-2xl shadow-2xl z-50 transition-all duration-500 transform hover:scale-110 active:scale-95 flex items-center gap-3 min-h-[68px] sm:min-h-[76px] min-w-[68px] sm:min-w-[160px] focus:ring-4 focus:ring-blue-300 focus:outline-none floating-button"
           style={{
             filter: "drop-shadow(0 10px 25px rgba(59, 130, 246, 0.4))",
-            animation:
-              "float 3s ease-in-out infinite, pulse-glow 4s ease-in-out infinite",
           }}
         >
           {/* Glowing background effect */}
